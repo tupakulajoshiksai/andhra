@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadhaar-Assist AP – Scheme Eligibility Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES BEGIN HERE --- */
+        
+        /* --- Global Styles & Reset --- */
+        :root {
+            --primary-color: #333333; /* Deep Dark Gray/Black for Navigation/Footer */
+            --secondary-color: #007bff; /* Bright Blue for secondary actions */
+            --accent-color: #FFC107; /* Bright Yellow/Gold for highlights/CTA */
+            --text-dark: #222;
+            --text-light: #fff;
+            --bg-light: #f9f9f9; /* Light Gray/White Background */
+            --bg-dark: #333333; /* Dark background section matches primary color */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        .header-content, .feature-grid, .scheme-grid, .footer-content {
+            max-width: 1300px; 
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* --- 1. Top Navigation Bar (Dark Gray) --- */
+        .main-header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: top 0.3s ease-out;
+        }
+        
+        .main-header.hidden {
+            top: -80px; 
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-color); 
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none; 
+            padding: 0 20px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+            text-decoration: none; 
+        }
+
+        /* --- Auth/Utility Buttons --- */
+        .auth-buttons {
+            display: flex;
+            gap: 10px; 
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .btn-icon-login {
+            background-color: var(--primary-color); 
+            color: var(--accent-color); 
+            border: 1px solid var(--accent-color); 
+            padding: 8px 12px;
+            font-weight: 400; 
+            border-radius: 5px; 
+            font-size: 0.9rem;
+            text-decoration: none; 
+        }
+
+        .btn-icon-login i {
+            margin-right: 5px; 
+        }
+        
+        .btn-icon-login:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none; 
+        }
+
+        .btn-search {
+            background: none;
+            color: var(--text-light);
+            border: none;
+            padding: 10px; 
+            font-weight: 700;
+        }
+        .btn-search:hover {
+             color: var(--accent-color);
+        }
+
+
+        /* --- 2. Hero / Banner Section (Image Focus) --- */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url(image\ copy\ 16.png) center center / cover no-repeat;
+            
+            height: 550px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .hero-overlay {
+            color: var(--text-light);
+        }
+
+        .hero-overlay h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-overlay p {
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* --- PRIMARY CTA BUTTON (FINAL REFINEMENT) --- */
+        .btn-primary {
+            background-color: var(--accent-color); 
+            color: var(--primary-color); 
+            padding: 15px 35px; /* Refined Padding */
+            font-size: 0.95rem; /* KEY FIX: Smaller font size */
+            font-weight: 700; 
+            border-radius: 50px; 
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
+            transition: background-color 0.15s, box-shadow 0.15s, text-decoration 0.15s;
+            text-decoration: none; /* Ensure no underline */
+        }
+
+        .btn-primary:hover {
+            background-color: #e6b000; 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            text-decoration: none; /* Ensure no underline on hover */
+        }
+        
+        .btn-primary i {
+            margin-left: 8px; /* Slightly reduced margin */
+            font-size: 0.95rem; /* Match button text font size */
+        }
+        /* --- END PRIMARY CTA BUTTON --- */
+
+        /* --- 3. Features / Quick Links (Light Section) --- */
+        .features-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--text-light); 
+        }
+
+        .features-section h2 {
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .feature-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+            width: 25%;
+            border-top: 5px solid var(--accent-color); 
+            transition: box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card i {
+            color: var(--secondary-color); 
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        .feature-card h3 {
+            color: var(--primary-color); 
+            margin-bottom: 10px;
+        }
+        .feature-card p {
+            font-size: 0.9rem;
+        }
+
+        /* --- 4. Schemes Section (LIGHT MODE) --- */
+        .schemes-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--bg-light); 
+        }
+
+        .schemes-section h2 {
+            margin-bottom: 40px;
+            color: var(--primary-color); 
+            text-transform: uppercase;
+        }
+
+        .scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 20px;
+        }
+
+        .scheme-card {
+            background-color: var(--text-light); 
+            border-radius: 5px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); 
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 4px solid var(--primary-color); 
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25); 
+        }
+        
+        .scheme-card img {
+            width: 100%;
+            height: 100px; 
+            object-fit: cover;
+            border-bottom: 2px solid var(--accent-color); 
+        }
+
+        .scheme-card h3 {
+            padding: 10px 15px 5px;
+            color: var(--primary-color); 
+            font-size: 1rem; 
+        }
+
+        .scheme-card p {
+            padding: 0 15px 15px;
+            font-size: 0.8rem; 
+            color: #555;
+            flex-grow: 1; 
+        }
+
+        .btn-secondary {
+            background-color: var(--accent-color); 
+            color: var(--primary-color);
+            font-weight: bold;
+            width: calc(100% - 30px);
+            margin: 0 15px 15px;
+            padding: 10px; 
+            border-radius: 5px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem; 
+        }
+
+        .btn-secondary:hover {
+            background-color: #e6b000;
+        }
+
+        /* --- 5. Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: #ccc;
+            padding: 40px 0 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #1a3a63; 
+        }
+
+        .footer-content h4 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .footer-links a {
+            padding: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 15px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 900px) {
+            .feature-grid {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .feature-card {
+                width: 45%;
+                margin-bottom: 20px;
+            }
+            .scheme-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">Aadhaar-Assist AP</div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#schemes">Schemes</a>
+                <a href="#instructions">Instructions</a>
+                <a href="#profile">Profile</a>
+                <a href="#help">Help</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-search"><i class="fas fa-search"></i></button>
+                <a href="#" class="btn btn-icon-login"><i class="fas fa-user-circle"></i> LOGIN</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-overlay">
+            <h1>Aadhaar-Assist AP</h1>
+            <p>Know Your Eligibility for Andhra Pradesh Government Schemes</p>
+            <a href="#schemes" class="btn btn-primary">CHECK ELIGIBILITY NOW <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2>Quick Access Services</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <i class="fas fa-user-shield fa-2x"></i>
+                <h3>Login & Authentication</h3>
+                <p>Securely verify your identity using OTP or Aadhaar token.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-clipboard-list fa-2x"></i>
+                <h3>Check Schemes</h3>
+                <p>Browse all schemes filtered by district and category.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-book-open fa-2x"></i>
+                <h3>Instructions / How to Use</h3>
+                <p>Simple, step-by-step guide in Telugu and English.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-headset fa-2x"></i>
+                <h3>Contact / Support</h3>
+                <p>Find nearest Meeseva center or government helpline numbers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="schemes-section" id="schemes">
+        <h2>All Government Schemes (40+)</h2>
+        <div class="scheme-grid">
+            
+            <div class="scheme-card">
+                <img src="image copy 18.png" alt="Super Six">
+                <div class="scheme-card-content">
+                    <h3>1. Super Six Package</h3>
+                    <p>The core policy package encompassing 6 major promises (Talliki Vandanam, Pensions, etc.)</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 19.png" alt="Talliki Vandanam">
+                <div class="scheme-card-content">
+                    <h3>2. Talliki Vandanam</h3>
+                    <p>Financial support (₹15,000/yr) for mothers to send children to school/college.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 20.png" alt="NTR+Pension">
+                <div class="scheme-card-content">
+                    <h3>3. NTR Bharosa Pension</h3>
+                    <p>Enhanced monthly pension (₹4000) for Old Age, Widows, and Disabled persons.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 21.png" alt="Aarogyaraksha">
+                <div class="scheme-card-content">
+                    <h3>4. NTR Aarogyaraksha</h3>
+                    <p>Cashless healthcare coverage (up to ₹25 lakhs) for BPL families.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            
+            <div class="scheme-card">
+                <img src="image copy 22.png" alt="Fee+Reimbursement">
+                <div class="scheme-card-content">
+                    <h3>5. Enhanced Fee Reimbursement</h3>
+                    <p>Full fee reimbursement for students pursuing professional courses (ITI, Degree, etc.).</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 23.png" alt="Vasathi+Deevena">
+                <div class="scheme-card-content">
+                    <h3>6. Vasathi Deevena</h3>
+                    <p>Annual financial support for boarding and lodging expenses of college students.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 24.png" alt="Vidya+Kanuka">
+                <div class="scheme-card-content">
+                    <h3>7. Vidya Kanuka</h3>
+                    <p>Kits containing uniform, books, and essentials for government school students.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 25.png" alt="Videshi+Deevena">
+                <div class="scheme-card-content">
+                    <h3>8. Videshi Vidya Deevena</h3>
+                    <p>Financial assistance for students pursuing higher education in foreign universities.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 26.png" alt="Post+Matric+Scholarships">
+                <div class="scheme-card-content">
+                    <h3>9. Post-Matric Scholarships</h3>
+                    <p>Scholarships for SC, ST, BC, EBC students pursuing post-intermediate courses.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 27.png" alt="Nadu+Nedu">
+                <div class="scheme-card-content">
+                    <h3>10. Mana Badi Nadu Nedu</h3>
+                    <p>Program to modernize and upgrade infrastructure in all government schools.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 28.png" alt="Law+Nestham">
+                <div class="scheme-card-content">
+                    <h3>11. Law Nestham</h3>
+                    <p>Monthly stipend for junior advocates to help them settle into the legal profession.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 29.png" alt="Annadata+Sukhibhava">
+                <div class="scheme-card-content">
+                    <h3>12. Annadata Sukhibhava</h3>
+                    <p>Financial assistance (₹20,000/yr) to farmer families to support investments.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 30.png" alt="Crop+Insurance">
+                <div class="scheme-card-content">
+                    <h3>13. Bima / Free Crop Insurance</h3>
+                    <p>Providing free crop insurance to farmers for losses due to natural calamities.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 31.png" alt="Zero+Interest">
+                <div class="scheme-card-content">
+                    <h3>14. Sunna Vaddi (Zero Interest)</h3>
+                    <p>Subsidies on interest for crop loans, promoting zero-interest farming.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 32.png" alt="Jala+Kala">
+                <div class="scheme-card-content">
+                    <h3>15. YSR Jala Kala</h3>
+                    <p>Free borewells for needy farmers in drought-prone areas.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 33.png" alt="Input+Subsidy">
+                <div class="scheme-card-content">
+                    <h3>16. Input Subsidy</h3>
+                    <p>Compensation provided to farmers for immediate crop losses due to calamities.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 34.png" alt="Livestock">
+                <div class="scheme-card-content">
+                    <h3>17. Pasu Nasta Parihara</h3>
+                    <p>Compensation for the loss of cattle or livestock due to disease or accident.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 35.png" alt="Matsyakara">
+                <div class="scheme-card-content">
+                    <h3>18. Matsyakara Nestham</h3>
+                    <p>Financial assistance for fisherfolk during the annual marine fishing ban period.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 36.png" alt="SHG+Support">
+                <div class="scheme-card-content">
+                    <h3>19. DWCRA / SHG Support</h3>
+                    <p>Debt relief and zero-interest financial assistance to Women Self-Help Groups (SHGs).</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 37.png" alt="Pelli+Kanuka">
+                <div class="scheme-card-content">
+                    <h3>20. Chandranna Pelli Kanuka</h3>
+                    <p>Financial assistance for the marriage of girls from poor SC, ST, BC, and Minority families.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 38.png" alt="Poshana">
+                <div class="scheme-card-content">
+                    <h3>21. Sampoorna Poshana</h3>
+                    <p>Providing quality nutritious food for pregnant/lactating women and children (0-6 years).</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 39.png" alt="Deepam+Scheme">
+                <div class="scheme-card-content">
+                    <h3>22. Deepam Gas Subsidy</h3>
+                    <p>Providing subsidy on LPG cylinders, benefiting women from BPL families.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 40.png" alt="Free+Travel">
+                <div class="scheme-card-content">
+                    <h3>23. Stree Shakti (Free Bus Travel)</h3>
+                    <p>Free travel for women, girls, and transgender persons on APSRTC bus services.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 41.png" alt="Kapu+Nestham">
+                <div class="scheme-card-content">
+                    <h3>24. Kapu Nestham</h3>
+                    <p>Financial assistance for women belonging to the Kapu community.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 42.png" alt="EBC+Nestham">
+                <div class="scheme-card-content">
+                    <h3>25. EBC Nestham</h3>
+                    <p>Financial assistance for women belonging to Economically Backward Classes (EBC).</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 43.png" alt="Nethanna">
+                <div class="scheme-card-content">
+                    <h3>26. Nethanna Nestham</h3>
+                    <p>Financial assistance for handloom weavers to modernize equipment.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 44.png" alt="Chedodu">
+                <div class="scheme-card-content">
+                    <h3>27. Jagananna Chedodu</h3>
+                    <p>Financial assistance for tailors, barbers, and washermen for capital needs.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+
+
+            <div class="scheme-card">
+                <img src="image copy 45.png" alt="Nirudyoga+Bruthi">
+                <div class="scheme-card-content">
+                    <h3>28. Nirudyoga Bruthi</h3>
+                    <p>Unemployment allowance (₹3,000/month) for educated and unemployed youth.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 46.png" alt="NTR+Housing">
+                <div class="scheme-card-content">
+                    <h3>29. NTR Housing Scheme</h3>
+                    <p>Construction of permanent houses and provision of house sites for the poor.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 47.png" alt="Vahana+Mitra">
+                <div class="scheme-card-content">
+                    <h3>30. YSR Vahana Mitra</h3>
+                    <p>Annual financial assistance for self-owned auto, taxi, and maxi cab drivers.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 48.png" alt="Anna+Canteen">
+                <div class="scheme-card-content">
+                    <h3>31. Anna Canteens</h3>
+                    <p>Subsidized nutritious meals for daily wage workers.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 49.png" alt="Gorumudda">
+                <div class="scheme-card-content">
+                    <h3>32. Gorumudda (Midday Meals)</h3>
+                    <p>Enhancement of the quality and menu of the Midday Meal Scheme for school children.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 50.png" alt="Kanti+Velugu">
+                <div class="scheme-card-content">
+                    <h3>33. NTR Kanti Velugu</h3>
+                    <p>Comprehensive eye care and free surgeries/glasses for all citizens.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 51.png" alt="Thodu">
+                <div class="scheme-card-content">
+                    <h3>34. Jagananna Thodu</h3>
+                    <p>Interest-free loans to petty vendors and traditional craftspeople.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 52.png" alt="Lawyer+Incentive">
+                <div class="scheme-card-content">
+                    <h3>35. Advocates' Welfare Fund</h3>
+                    <p>Financial support and welfare benefits for practicing advocates.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 53.png" alt="Sanitation">
+                <div class="scheme-card-content">
+                    <h3>36. Swachh Andhra</h3>
+                    <p>Programs focusing on sanitation, waste management, and cleanliness drives.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 54.png" alt="Skill+Dev">
+                <div class="scheme-card-content">
+                    <h3>37. Skill Development Missions</h3>
+                    <p>Programs offering skill training and job placement assistance for youth.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 6.png" alt="Women+Self+Emp">
+                <div class="scheme-card-content">
+                    <h3>38. Women Entrepreneurship</h3>
+                    <p>Schemes offering subsidies and loans to promote self-employment among women.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 7.png" alt="Fishermen">
+                <div class="scheme-card-content">
+                    <h3>39. Fishermen Subsidy</h3>
+                    <p>Provision of diesel subsidy and other incentives for fishermen.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+            <div class="scheme-card">
+                <img src="image copy 8.png" alt="Digital+Village">
+                <div class="scheme-card-content">
+                    <h3>40. Digital Village / Smart Ward</h3>
+                    <p>Schemes focused on leveraging technology and infrastructure development at the local level.</p>
+                </div>
+                <button class="btn btn-secondary">CHECK ELIGIBILITY</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 5.png" alt="Navaratnalu">
+                <div class="scheme-card-content">
+                    <h3>Jagananna Navaratnalu</h3>
+                    <p>The overarching package encompassing most core welfare and development schemes.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="jagan.png" alt="Amma Vodi">
+                <div class="scheme-card-content">
+                    <h3>Jagananna Amma Vodi</h3>
+                    <p>Financial support for mothers to educate children (Class 1-12).</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 6.png" alt="Pension Kanuka">
+                <div class="scheme-card-content">
+                    <h3>YSR Pension Kanuka</h3>
+                    <p>Monthly pension for the elderly (60+), disabled, and other vulnerable groups.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+            
+            <div class="scheme-card">
+                <img src="image copy 3.png" alt="Rythu Bharosa">
+                <div class="scheme-card-content">
+                    <h3>YSR Rythu Bharosa</h3>
+                    <p>Financial assistance to farmer families, including tenant farmers, for farming needs.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy.png" alt="Aarogyasri">
+                <div class="scheme-card-content">
+                    <h3>YSR Aarogyasri</h3>
+                    <p>Cashless healthcare coverage (up to ₹5 lakhs) for BPL families for serious illnesses.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 2.png" alt="Vidya Kanuka">
+                <div class="scheme-card-content">
+                    <h3>Jagananna Vidya Kanuka</h3>
+                    <p>Kits containing uniform, books, bags, and essential items for government school students.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 7.png" alt="Vasathi Deevena">
+                <div class="scheme-card-content">
+                    <h3>Jagananna Vasathi Deevena</h3>
+                    <p>Annual financial support for boarding and lodging expenses of college students.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+            
+            <div class="scheme-card">
+                <img src="image copy 8.png" alt="Housing Scheme">
+                <div class="scheme-card-content">
+                    <h3>YSR Housing Scheme</h3>
+                    <p>Providing permanent houses and house sites to poor and needy families (Pedalandariki Illu).</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 9.png" alt="Kanti Velugu">
+                <div class="scheme-card-content">
+                    <h3>YSR Kanti Velugu</h3>
+                    <p>Comprehensive eye care and free surgeries/glasses for all citizens across the state.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 10.png" alt="Sampoorna Poshana">
+                <div class="scheme-card-content">
+                    <h3>Jagananna Sampoorna Poshana</h3>
+                    <p>Providing quality nutritious food for pregnant/lactating women and children (0-6 years).</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 11.png" alt="YSR Asara">
+                <div class="scheme-card-content">
+                    <h3>YSR Asara</h3>
+                    <p>Debt waiver/financial assistance to empower Women Self-Help Groups (SHGs).</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 17.png" alt="Crop Insurance">
+                <div class="scheme-card-content">
+                    <h3>YSR Free Crop Insurance</h3>
+                    <p>Providing free crop insurance to farmers for losses due to natural calamities.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+            
+            <div class="scheme-card">
+                <img src="image copy 12.png" alt="Jagananna Thodu">
+                <div class="scheme-card-content">
+                    <h3>Jagananna Thodu</h3>
+                    <p>Interest-free loans to petty vendors and traditional craftspeople for working capital needs.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 13.png" alt="Law Nestham">
+                <div class="scheme-card-content">
+                    <h3>YSR Law Nestham</h3>
+                    <p>Monthly stipend for junior advocates to help them settle into the legal profession.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+
+            <div class="scheme-card">
+                <img src="image copy 14.png" alt="Netanna Nestham">
+                <div class="scheme-card-content">
+                    <h3>YSR Netanna Nestham</h3>
+                    <p>Financial assistance for handloom weavers to modernize equipment and enhance productivity.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+            
+            <div class="scheme-card">
+                <img src="image copy 15.png" alt="Gorumudda">
+                <div class="scheme-card-content">
+                    <h3>Jagananna Gorumudda</h3>
+                    <p>Enhancement of the quality and menu of the Midday Meal Scheme for school children.</p>
+                </div>
+                <button class="btn btn-secondary">Check Eligibility</button>
+            </div>
+            
+            
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h4>Aadhaar-Assist AP</h4>
+                <p>A Government of AP Initiative</p>
+                <p>Disclaimer: Eligibility results are preliminary and based on user-provided data.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal & Support</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Grievance Redressal</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Aadhaar-Assist AP. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('.main-header');
+            const primaryColor = 'var(--primary-color)';
+            let lastScrollY = window.scrollY;
+
+            function handleScroll() {
+                const currentScrollY = window.scrollY;
+                const scrollDistance = currentScrollY - lastScrollY;
+
+                // Only act if the scroll distance is significant (prevents flickering on minor movements)
+                if (Math.abs(scrollDistance) < 5) {
+                    return;
+                }
+
+                if (scrollDistance > 0 && currentScrollY > 150) {
+                    // Scrolling DOWN and past the initial hero section area
+                    header.classList.add('hidden');
+                } else if (scrollDistance < 0 || currentScrollY < 150) {
+                    // Scrolling UP or near the top of the page
+                    header.classList.remove('hidden');
+                }
+                
+                // Update the last scroll position
+                lastScrollY = currentScrollY;
+            }
+
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+</body>
+</html>
